@@ -1,0 +1,75 @@
+# Project management dashboard
+
+A portfolio review that brings budgets, earned value, milestone delays, and risks into one view. Built around eight fictional projects and a fixed reporting date of **30 November 2026**.
+
+**SQL · Python · React · Power BI / DAX**
+
+This is an AI-assisted practice project prepared for Nasratullah Shinwari's portfolio. All organizations, projects, costs, milestones, and risks are invented. It does not represent employer records or a system deployed for a client.
+
+## Explore the dashboard
+
+Download this repository using **Code → Download ZIP**, unzip it, then open **dashboard.html** in your browser. The packaged dashboard contains its data and works without a database server.
+
+The interactive view lets you select projects and review:
+
+- Approved budget against estimated final cost, including missing forecast coverage.
+- Planned progress against earned progress on the same project scale.
+- Overdue milestones with accountable roles and days late.
+- Open high risks with the proposed mitigation and risk owner role.
+
+The browser dashboard is ready to explore. The [Power BI companion](powerbi/README.md) contains import queries, a model diagram, DAX measures, and build instructions. A native `.pbix` file is not included.
+
+## Questions for a weekly project review
+
+1. Which projects have a cost or schedule performance index below 1?
+2. Which overdue milestones need an owner follow-up?
+3. Where does estimated final cost exceed the approved budget?
+4. Which high risks remain open, and what is the proposed response?
+5. Which project has too little progress to support a performance-based forecast?
+
+## How the calculations work
+
+The [SQL views](sql/analysis.sql) calculate all reporting tables from three small source CSVs. Milestones and risks are summarized separately before joining to projects, avoiding duplicated budget totals.
+
+| Metric | Calculation | Interpretation |
+|---|---|---|
+| Planned value (PV) | Budget × planned completion | Budgeted value of work scheduled by the reporting date |
+| Earned value (EV) | Budget × actual completion | Budgeted value of work completed by the reporting date |
+| Cost performance index (CPI) | EV ÷ actual cost | Below 1 means less earned value per dollar spent |
+| Schedule performance index (SPI) | EV ÷ PV | Below 1 means earned work is behind the plan |
+| Estimate at completion (EAC) | Budget ÷ CPI | A scenario assuming current cost efficiency continues |
+| Forecast variance | Budget − EAC | A negative value indicates forecast overspend |
+| Overdue milestone | Due date before the reporting date and not completed by that date | Calendar-day lateness comes from milestone dates |
+| High open risk | Probability × impact ≥ 15, still open at the reporting date | A review priority under the sample scoring rules |
+
+Completed projects use actual cost as their final EAC. Undefined ratios remain blank. A not-started project has no performance-based forecast, so the dashboard reports the available forecast subtotal and its coverage instead of implying that it is a full portfolio estimate.
+
+Portfolio CPI and SPI use summed values, not averages of project ratios. Portfolio EAC sums the individual project forecasts. SPI expresses progress against plan, not a number of days late. This is one reporting snapshot, so it supports no historical trend claim. The risk scores are ordinal review rules, not statistical loss forecasts.
+
+## Reproduce the analysis
+
+Use Python 3.10 or later. No additional Python packages are required.
+
+```sh
+python3 scripts/analyze.py
+python3 -m unittest discover -s tests -v
+```
+
+The analysis recreates the CSV reports and `dashboard-snapshot.json` from the source data. See the [data dictionary](data/README.md) for fields, assumptions, and validation rules, and the [dashboard source guide](dashboard/PROJECT.md) for rebuilding the browser view.
+
+| Path | Contents |
+|---|---|
+| `data/` | Fictional projects, milestones, risks, and field definitions |
+| `sql/` | Constrained schema and reporting views |
+| `scripts/analyze.py` | Load CSVs into SQLite and export the analysis |
+| `reports/` | Reproducible reporting tables and portfolio totals |
+| `tests/` | Calculation, date-boundary, and source-integrity checks |
+| `dashboard.html` | Packaged interactive dashboard |
+| `dashboard/src/content/dashboard/` | Project-specific React layout and calculations |
+| `powerbi/` | Power Query imports, DAX measures, and report-building guide |
+
+## Practice changes
+
+Change a project's actual completion or actual cost, rerun the analysis, and explain why its CPI and forecast moved. Close a risk as of the reporting date and confirm it leaves the open-risk queue. Move a milestone completion to the day after the reporting date and confirm it is still open in this snapshot.
+
+Keep any personal notes on what you changed and verified separate from the supplied practice implementation. The dashboard framework is generated from the OpenAI Data dashboard starter; the project-specific evidence, SQL, and presentation are included here for inspection.
