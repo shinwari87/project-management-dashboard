@@ -8,7 +8,7 @@ The authored dashboard lives in `src/content/dashboard/DashboardContent.jsx`, `p
 
 The repository's `dashboard.html` is a portable single-file export with its data and chart runtime included. It can be downloaded and opened locally. No Node installation or chart CDN is required for that export.
 
-To serve the split build from the repository root:
+The generated split build is not checked into GitHub. After running the installed Data compiler described below, serve that build from the repository root:
 
 ```sh
 python3 -m http.server 4187 --bind 127.0.0.1 --directory dashboard/dist
@@ -57,7 +57,7 @@ npm ci
 npm run build
 ```
 
-The package scripts and local import paths were inspected, but this npm installation/build path was not run for this delivery. It differs from the delivered prebuilt artifact: the source chart adapter loads a pinned OpenAI chart library from `persistent.oaistatic.com`, so its charts require network access. The provided `dashboard.html` and official prebuilt split output bundle the chart runtime and require no chart CDN.
+The package scripts and local import paths were inspected, but this npm installation/build path was not run for this delivery. It differs from the delivered prebuilt artifact: the source chart adapter loads a pinned OpenAI chart library from `persistent.oaistatic.com`, so its charts require network access. The provided `dashboard.html` bundles the chart runtime and requires no chart CDN. The installed Data compiler can also generate a split build with bundled charts.
 
 ## Metric behavior
 
