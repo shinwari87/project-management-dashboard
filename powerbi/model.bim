@@ -1,0 +1,878 @@
+{
+  "name": "ProjectManagementPortfolio",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultMode": "import",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "annotations": [
+      {
+        "name": "PortfolioSnapshotDate",
+        "value": "2026-11-30"
+      },
+      {
+        "name": "DataClassification",
+        "value": "Synthetic practice data"
+      },
+      {
+        "name": "SourceGenerator",
+        "value": "powerbi/build_model.py"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ReportsFolder",
+        "kind": "m",
+        "expression": [
+          "// Create a blank query named ReportsFolder and replace the path below.",
+          "// Use the reports folder in your local copy of this repository.",
+          "\"C:\\Users\\YourName\\project-management-dashboard\\reports\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+        ]
+      },
+      {
+        "name": "LoadReportCsv",
+        "kind": "m",
+        "expression": [
+          "// Create a blank query named LoadReportCsv. Disable its load.",
+          "// Each table query supplies an explicit schema. Missing expected columns fail.",
+          "(fileName as text, columnTypes as list) as table =>",
+          "let",
+          "    Folder = Text.TrimEnd(ReportsFolder, {\"\\\", \"/\"}),",
+          "    Source = Csv.Document(",
+          "        File.Contents(Folder & \"/\" & fileName),",
+          "        [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]",
+          "    ),",
+          "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+          "    Nulls = Table.ReplaceValue(",
+          "        Headers, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)",
+          "    ),",
+          "    Typed = Table.TransformColumnTypes(Nulls, columnTypes, \"en-US\")",
+          "in",
+          "    Typed"
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "ProjectSummary",
+        "description": "Synthetic snapshot at 2026-11-30. Source: reports/project_summary.csv.",
+        "columns": [
+          {
+            "name": "project_id",
+            "dataType": "string",
+            "sourceColumn": "project_id",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "sponsor_role",
+            "dataType": "string",
+            "sourceColumn": "sponsor_role",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "manager_role",
+            "dataType": "string",
+            "sourceColumn": "manager_role",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "start_date",
+            "dataType": "dateTime",
+            "sourceColumn": "start_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "target_date",
+            "dataType": "dateTime",
+            "sourceColumn": "target_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "budget",
+            "dataType": "decimal",
+            "sourceColumn": "budget",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00;($#,0.00);$0.00"
+          },
+          {
+            "name": "planned_pct",
+            "dataType": "double",
+            "sourceColumn": "planned_pct",
+            "summarizeBy": "none",
+            "formatString": "0.0",
+            "description": "Source percentage on a 0 to 100 scale, not a fractional percentage."
+          },
+          {
+            "name": "actual_pct",
+            "dataType": "double",
+            "sourceColumn": "actual_pct",
+            "summarizeBy": "none",
+            "formatString": "0.0",
+            "description": "Source percentage on a 0 to 100 scale, not a fractional percentage."
+          },
+          {
+            "name": "actual_cost",
+            "dataType": "decimal",
+            "sourceColumn": "actual_cost",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00;($#,0.00);$0.00"
+          },
+          {
+            "name": "status_date",
+            "dataType": "dateTime",
+            "sourceColumn": "status_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "pv",
+            "dataType": "decimal",
+            "sourceColumn": "pv",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00;($#,0.00);$0.00"
+          },
+          {
+            "name": "ev",
+            "dataType": "decimal",
+            "sourceColumn": "ev",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00;($#,0.00);$0.00"
+          },
+          {
+            "name": "cpi",
+            "dataType": "double",
+            "sourceColumn": "cpi",
+            "summarizeBy": "none",
+            "formatString": "0.0000",
+            "isHidden": true,
+            "description": "Project-level source index. Use explicit portfolio ratio measures for totals."
+          },
+          {
+            "name": "spi",
+            "dataType": "double",
+            "sourceColumn": "spi",
+            "summarizeBy": "none",
+            "formatString": "0.0000",
+            "isHidden": true,
+            "description": "Project-level source index. Use explicit portfolio ratio measures for totals."
+          },
+          {
+            "name": "eac",
+            "dataType": "decimal",
+            "sourceColumn": "eac",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00;($#,0.00);$0.00"
+          },
+          {
+            "name": "forecast_variance",
+            "dataType": "decimal",
+            "sourceColumn": "forecast_variance",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00;($#,0.00);$0.00"
+          },
+          {
+            "name": "cost_variance",
+            "dataType": "decimal",
+            "sourceColumn": "cost_variance",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00;($#,0.00);$0.00"
+          },
+          {
+            "name": "schedule_variance",
+            "dataType": "decimal",
+            "sourceColumn": "schedule_variance",
+            "summarizeBy": "none",
+            "formatString": "$#,0.00;($#,0.00);$0.00"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "overdue_milestones",
+            "dataType": "int64",
+            "sourceColumn": "overdue_milestones",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "completed_milestones",
+            "dataType": "int64",
+            "sourceColumn": "completed_milestones",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "total_milestones",
+            "dataType": "int64",
+            "sourceColumn": "total_milestones",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "open_risks",
+            "dataType": "int64",
+            "sourceColumn": "open_risks",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "high_risks",
+            "dataType": "int64",
+            "sourceColumn": "high_risks",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ProjectSummary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// Create a blank query named ProjectSummary. Enable its load.",
+                "let",
+                "    Source = LoadReportCsv(\"project_summary.csv\", {",
+                "        {\"project_id\", type text},",
+                "        {\"name\", type text},",
+                "        {\"sponsor_role\", type text},",
+                "        {\"manager_role\", type text},",
+                "        {\"start_date\", type date},",
+                "        {\"target_date\", type date},",
+                "        {\"budget\", Currency.Type},",
+                "        {\"planned_pct\", type number},",
+                "        {\"actual_pct\", type number},",
+                "        {\"actual_cost\", Currency.Type},",
+                "        {\"status_date\", type date},",
+                "        {\"pv\", Currency.Type},",
+                "        {\"ev\", Currency.Type},",
+                "        {\"cpi\", type number},",
+                "        {\"spi\", type number},",
+                "        {\"eac\", Currency.Type},",
+                "        {\"forecast_variance\", Currency.Type},",
+                "        {\"cost_variance\", Currency.Type},",
+                "        {\"schedule_variance\", Currency.Type},",
+                "        {\"status\", type text},",
+                "        {\"overdue_milestones\", Int64.Type},",
+                "        {\"completed_milestones\", Int64.Type},",
+                "        {\"total_milestones\", Int64.Type},",
+                "        {\"open_risks\", Int64.Type},",
+                "        {\"high_risks\", Int64.Type}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Projects",
+            "expression": [
+              "COALESCE(COUNTROWS(ProjectSummary), 0)"
+            ],
+            "formatString": "0",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Budget",
+            "expression": [
+              "SUM(ProjectSummary[budget])"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Planned Value",
+            "expression": [
+              "SUM(ProjectSummary[pv])"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Earned Value",
+            "expression": [
+              "SUM(ProjectSummary[ev])"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Actual Cost",
+            "expression": [
+              "SUM(ProjectSummary[actual_cost])"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Cost Variance",
+            "expression": [
+              "[Earned Value] - [Actual Cost]"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Schedule Variance",
+            "expression": [
+              "[Earned Value] - [Planned Value]"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Cost Performance Index",
+            "expression": [
+              "DIVIDE([Earned Value], [Actual Cost])"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Schedule Performance Index",
+            "expression": [
+              "DIVIDE([Earned Value], [Planned Value])"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Budget Weighted Progress",
+            "expression": [
+              "DIVIDE([Earned Value], [Budget])"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Budget Weighted Planned Progress",
+            "expression": [
+              "DIVIDE([Planned Value], [Budget])"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Available EAC",
+            "expression": [
+              "SUMX(ProjectSummary, ProjectSummary[eac])"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Forecast and coverage",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Forecastable Projects",
+            "expression": [
+              "COALESCE(COUNT(ProjectSummary[eac]), 0)"
+            ],
+            "formatString": "0",
+            "displayFolder": "Forecast and coverage",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Unforecastable Projects",
+            "expression": [
+              "[Projects] - [Forecastable Projects]"
+            ],
+            "formatString": "0",
+            "displayFolder": "Portfolio performance",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Forecasted Budget",
+            "expression": [
+              "COALESCE(",
+              "    SUMX(",
+              "        FILTER(ProjectSummary, NOT ISBLANK(ProjectSummary[eac])),",
+              "        ProjectSummary[budget]",
+              "    ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Forecast and coverage",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Forecast Coverage",
+            "expression": [
+              "DIVIDE([Forecastable Projects], [Projects])"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Forecast and coverage",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Forecast Budget Coverage",
+            "expression": [
+              "DIVIDE([Forecasted Budget], [Budget])"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Forecast and coverage",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Estimate at Completion",
+            "expression": [
+              "IF(",
+              "    [Projects] > 0 && [Unforecastable Projects] = 0,",
+              "    [Available EAC],",
+              "    BLANK()",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Forecast and coverage",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Forecast Variance",
+            "expression": [
+              "IF(",
+              "    NOT ISBLANK([Estimate at Completion]),",
+              "    [Budget] - [Estimate at Completion],",
+              "    BLANK()",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Forecast and coverage",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Available Forecast Variance",
+            "expression": [
+              "IF(",
+              "    [Forecastable Projects] > 0,",
+              "    [Forecasted Budget] - [Available EAC],",
+              "    BLANK()",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Forecast and coverage",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Available EAC Recomputed",
+            "expression": [
+              "SUMX(",
+              "    ProjectSummary,",
+              "    VAR ProjectCPI = DIVIDE(ProjectSummary[ev], ProjectSummary[actual_cost])",
+              "    RETURN",
+              "        IF(",
+              "            ProjectSummary[actual_pct] = 100,",
+              "            ProjectSummary[actual_cost],",
+              "            IF(ProjectCPI > 0, DIVIDE(ProjectSummary[budget], ProjectCPI), BLANK())",
+              "        )",
+              ")"
+            ],
+            "formatString": "$#,0.00;($#,0.00);$0.00",
+            "displayFolder": "Forecast and coverage",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Milestones",
+            "expression": [
+              "COALESCE(COUNTROWS(MilestoneDetail), 0)"
+            ],
+            "formatString": "0",
+            "displayFolder": "Milestones",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Completed Milestones",
+            "expression": [
+              "COALESCE(",
+              "    CALCULATE(",
+              "        COUNTROWS(MilestoneDetail),",
+              "        KEEPFILTERS(MilestoneDetail[status_as_of] = \"Complete\")",
+              "    ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "0",
+            "displayFolder": "Milestones",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Overdue Milestones",
+            "expression": [
+              "COALESCE(",
+              "    CALCULATE(",
+              "        COUNTROWS(MilestoneDetail),",
+              "        KEEPFILTERS(MilestoneDetail[is_overdue] = 1)",
+              "    ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "0",
+            "displayFolder": "Milestones",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Milestone Completion Rate",
+            "expression": [
+              "DIVIDE([Completed Milestones], [Milestones])"
+            ],
+            "formatString": "0.0%",
+            "displayFolder": "Milestones",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Open Risks",
+            "expression": [
+              "COALESCE(",
+              "    CALCULATE(",
+              "        COUNTROWS(RiskDetail),",
+              "        KEEPFILTERS(RiskDetail[is_open] = 1)",
+              "    ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "0",
+            "displayFolder": "Risks",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          },
+          {
+            "name": "Open High Risks",
+            "expression": [
+              "COALESCE(",
+              "    CALCULATE(",
+              "        COUNTROWS(RiskDetail),",
+              "        KEEPFILTERS(RiskDetail[is_high_open] = 1)",
+              "    ),",
+              "    0",
+              ")"
+            ],
+            "formatString": "0",
+            "displayFolder": "Risks",
+            "description": "Explicit measure from powerbi/measures.dax; see the build guide for snapshot and filter semantics."
+          }
+        ]
+      },
+      {
+        "name": "MilestoneDetail",
+        "description": "Synthetic snapshot at 2026-11-30. Source: reports/milestone_detail.csv.",
+        "columns": [
+          {
+            "name": "milestone_id",
+            "dataType": "string",
+            "sourceColumn": "milestone_id",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "project_id",
+            "dataType": "string",
+            "sourceColumn": "project_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "name",
+            "dataType": "string",
+            "sourceColumn": "name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "owner_role",
+            "dataType": "string",
+            "sourceColumn": "owner_role",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "due_date",
+            "dataType": "dateTime",
+            "sourceColumn": "due_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "completed_date",
+            "dataType": "dateTime",
+            "sourceColumn": "completed_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "next_action",
+            "dataType": "string",
+            "sourceColumn": "next_action",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "project_name",
+            "dataType": "string",
+            "sourceColumn": "project_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status_date",
+            "dataType": "dateTime",
+            "sourceColumn": "status_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "status_as_of",
+            "dataType": "string",
+            "sourceColumn": "status_as_of",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "days_late",
+            "dataType": "int64",
+            "sourceColumn": "days_late",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "is_overdue",
+            "dataType": "int64",
+            "sourceColumn": "is_overdue",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "MilestoneDetail",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// Create a blank query named MilestoneDetail. Enable its load.",
+                "let",
+                "    Source = LoadReportCsv(\"milestone_detail.csv\", {",
+                "        {\"milestone_id\", type text},",
+                "        {\"project_id\", type text},",
+                "        {\"name\", type text},",
+                "        {\"owner_role\", type text},",
+                "        {\"due_date\", type date},",
+                "        {\"completed_date\", type date},",
+                "        {\"next_action\", type text},",
+                "        {\"project_name\", type text},",
+                "        {\"status_date\", type date},",
+                "        {\"status_as_of\", type text},",
+                "        {\"days_late\", Int64.Type},",
+                "        {\"is_overdue\", Int64.Type}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "RiskDetail",
+        "description": "Synthetic snapshot at 2026-11-30. Source: reports/risk_detail.csv.",
+        "columns": [
+          {
+            "name": "risk_id",
+            "dataType": "string",
+            "sourceColumn": "risk_id",
+            "summarizeBy": "none",
+            "isKey": true
+          },
+          {
+            "name": "project_id",
+            "dataType": "string",
+            "sourceColumn": "project_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "description",
+            "dataType": "string",
+            "sourceColumn": "description",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "probability",
+            "dataType": "int64",
+            "sourceColumn": "probability",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "impact",
+            "dataType": "int64",
+            "sourceColumn": "impact",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "accountable_role",
+            "dataType": "string",
+            "sourceColumn": "accountable_role",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mitigation",
+            "dataType": "string",
+            "sourceColumn": "mitigation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "opened_date",
+            "dataType": "dateTime",
+            "sourceColumn": "opened_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "closed_date",
+            "dataType": "dateTime",
+            "sourceColumn": "closed_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "project_name",
+            "dataType": "string",
+            "sourceColumn": "project_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status_date",
+            "dataType": "dateTime",
+            "sourceColumn": "status_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "score",
+            "dataType": "int64",
+            "sourceColumn": "score",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "severity",
+            "dataType": "string",
+            "sourceColumn": "severity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_open",
+            "dataType": "int64",
+            "sourceColumn": "is_open",
+            "summarizeBy": "none",
+            "formatString": "0"
+          },
+          {
+            "name": "is_high_open",
+            "dataType": "int64",
+            "sourceColumn": "is_high_open",
+            "summarizeBy": "none",
+            "formatString": "0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "RiskDetail",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "// Create a blank query named RiskDetail. Enable its load.",
+                "let",
+                "    Source = LoadReportCsv(\"risk_detail.csv\", {",
+                "        {\"risk_id\", type text},",
+                "        {\"project_id\", type text},",
+                "        {\"description\", type text},",
+                "        {\"probability\", Int64.Type},",
+                "        {\"impact\", Int64.Type},",
+                "        {\"status\", type text},",
+                "        {\"accountable_role\", type text},",
+                "        {\"mitigation\", type text},",
+                "        {\"opened_date\", type date},",
+                "        {\"closed_date\", type date},",
+                "        {\"project_name\", type text},",
+                "        {\"status_date\", type date},",
+                "        {\"score\", Int64.Type},",
+                "        {\"severity\", type text},",
+                "        {\"is_open\", Int64.Type},",
+                "        {\"is_high_open\", Int64.Type}",
+                "    })",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "MilestoneDetail_ProjectSummary",
+        "isActive": true,
+        "fromTable": "MilestoneDetail",
+        "fromColumn": "project_id",
+        "fromCardinality": "many",
+        "toTable": "ProjectSummary",
+        "toColumn": "project_id",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "securityFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "RiskDetail_ProjectSummary",
+        "isActive": true,
+        "fromTable": "RiskDetail",
+        "fromColumn": "project_id",
+        "fromCardinality": "many",
+        "toTable": "ProjectSummary",
+        "toColumn": "project_id",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "securityFilteringBehavior": "oneDirection"
+      }
+    ],
+    "roles": [
+      {
+        "name": "DeliveryLeadReview",
+        "modelPermission": "read",
+        "description": "Practice static RLS: only projects managed by the Delivery Lead role. No members are assigned.",
+        "members": [],
+        "tablePermissions": [
+          {
+            "name": "ProjectSummary",
+            "filterExpression": "[manager_role] = \"Delivery Lead\""
+          }
+        ]
+      }
+    ]
+  }
+}

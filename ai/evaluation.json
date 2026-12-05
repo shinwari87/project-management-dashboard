@@ -1,0 +1,11 @@
+{
+  "classification": "Five manually authored synthetic smoke cases, not an independent benchmark. Semantic retrieval has not been run.",
+  "instructions": "Embed each query with the exact model signature used for the corpus. Save actual search responses and evaluate them. Distance thresholds require validation; no threshold or accuracy claim is supplied.",
+  "cases": [
+    {"case_id":"identity-timeout","query_text":"What is the recorded mitigation for identity service timeout failures?","expected_risk_ids":["RSK-003"]},
+    {"case_id":"duplicate-items","query_text":"How should the inventory team address duplicate legacy item mappings?","expected_risk_ids":["RSK-001"]},
+    {"case_id":"controller-delay","query_text":"Which action is recorded if replacement controllers arrive after the handover tests?","expected_risk_ids":["RSK-011"]},
+    {"case_id":"refresh-schema","query_text":"What protects scheduled reporting refresh from source field changes?","expected_risk_ids":["RSK-009"]},
+    {"case_id":"unrelated-request","query_text":"Recommend medication for a persistent cough.","expected_risk_ids":[]}
+  ]
+}

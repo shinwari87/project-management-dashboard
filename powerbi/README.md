@@ -1,8 +1,10 @@
 # Power BI build companion
 
-Build a Power BI report from this repository's fictional eight-project portfolio, fixed at **November 30, 2026**. The CSV data, import queries, DAX definitions, and instructions are supplied. **This folder does not contain a `.pbix` or `.pbip` report. The M and DAX scripts have not been executed in Power BI Desktop.** Complete the checks below before describing your own Power BI report as validated.
+Build a Power BI report from this repository's fictional eight-project portfolio, fixed at **November 30, 2026**. This folder supplies a native [model.bim semantic model definition](model.bim), typed import queries, DAX measures, a [report theme](theme.json), and build instructions. **There is no completed `.pbix` or `.pbip` report. The model has passed static checks; it has not been loaded, refreshed, or executed in Power BI Desktop or a TOM engine.** Complete the checks below before describing your own Power BI report as validated.
 
 This is a new practice project. It does not represent an employer's projects, the owner's past delivery results, or a production deployment.
+
+For the native definition, supported offline import steps, role security example, and the PL-300/DP-600 architecture connection, see [MODEL.md](MODEL.md). To build the report manually in Power BI Desktop, follow the steps below. Both paths use the same M and DAX source files.
 
 ## 1. Prepare the files
 
@@ -78,6 +80,8 @@ The detail measures use [KEEPFILTERS](https://learn.microsoft.com/en-us/dax/keep
 ## 5. Build a useful report page
 
 Use a 16:9 page titled **Project Portfolio | 30 Nov 2026 | Fictional practice data**.
+
+Import [theme.json](theme.json) using **Design > Import theme** in current Power BI Desktop releases, or the equivalent theme import command in your installed version. Microsoft documents [custom theme import](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-report-themes). The theme supplies colors; the following steps create the actual visuals.
 
 1. Add project, manager role, and project status slicers from `ProjectSummary` across the top.
 2. Add cards for Budget, Actual Cost, Cost Performance Index, Schedule Performance Index, Overdue Milestones, and Open High Risks.

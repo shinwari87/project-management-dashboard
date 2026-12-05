@@ -1,10 +1,22 @@
-# Project management dashboard
+# Project management dashboard | Microsoft Fabric, SQL AI, and Power BI
 
 A portfolio review that brings budgets, earned value, milestone delays, and risks into one view. Built around eight fictional projects and a fixed reporting date of **30 November 2026**.
 
-**SQL · Python · React · Power BI / DAX**
+**Microsoft Fabric · SQL Server 2025 · Power BI · DAX · PySpark**
 
 This is an AI-assisted practice project prepared for Nasratullah Shinwari's portfolio. All organizations, projects, costs, milestones, and risks are invented. It does not represent employer records or a system deployed for a client.
+
+## Three Microsoft certification pathways
+
+This project connects project management reporting with the three Microsoft certifications listed on the portfolio. Each pathway has implementation files and a defined validation boundary.
+
+| Certification | Project implementation | Start here |
+|---|---|---|
+| Fabric Analytics Engineer Associate (DP-600) | Typed Lakehouse ingestion, validated silver and gold Delta tables, SQL endpoint reconciliation, and a Direct Lake model plan | [Fabric notebook and deployment guide](fabric/) |
+| SQL AI Developer Associate (DP-800) | SQL Server schema, reporting views, role-based permissions, vector import, and evidence-linked risk retrieval | [SQL Server implementation](sqlserver/) and [AI risk retrieval](ai/) |
+| Power BI Data Analyst Associate (PL-300) | Power Query imports, a serialized semantic model, DAX measures, relationships, a row-level security example, and report design | [Power BI model and report guide](powerbi/) |
+
+The local analysis and packaged browser dashboard provide a runnable baseline. The Microsoft-specific artifacts are prepared for deployment and engine validation in their respective environments. See the [certification evidence map](docs/certification-alignment.md) for the implemented subset, checks, and remaining platform validation.
 
 ![Budget versus forecast and planned versus earned progress across eight fictional projects](docs/overview.svg)
 
@@ -25,7 +37,7 @@ The interactive view lets you select projects and review:
 - Overdue milestones with accountable roles and days late.
 - Open high risks with the proposed mitigation and risk owner role.
 
-The browser dashboard is ready to explore. The [Power BI companion](powerbi/README.md) contains import queries, a model diagram, DAX measures, and build instructions. A native `.pbix` file is not included.
+The browser dashboard is ready to explore. The [Power BI companion](powerbi/README.md) contains a serialized semantic model, import queries, a model diagram, DAX measures, and report-building instructions. A native `.pbix` report is not included.
 
 ## Questions for a weekly project review
 
@@ -65,7 +77,7 @@ python3 -m unittest discover -s tests -v
 
 The analysis recreates the CSV reports and `dashboard-snapshot.json` from the source data. See the [data dictionary](data/README.md) for fields, assumptions, and validation rules, and the [dashboard source guide](dashboard/PROJECT.md) for rebuilding the browser view.
 
-Validation completed during preparation: 14 Python tests passed, covering weighted ratios, zero denominators, forecast coverage, date boundaries, source integrity, and reproducible exports. Power BI file schemas and column references were checked; the native Power BI report still needs to be built and validated in Desktop.
+Validation completed during preparation: 14 reference-analysis tests, four dashboard calculation tests, and nine embedding/seed contract tests passed. The Fabric notebook's seven code cells passed structure and syntax checks, and the Power BI model passed static reference and schema checks. The [GitHub validation workflow](.github/workflows/validate.yml) runs these local checks without credentials. Fabric Spark, SQL Server, and Power BI engine execution still require their respective environments.
 
 | Path | Contents |
 |---|---|
@@ -77,6 +89,10 @@ Validation completed during preparation: 14 Python tests passed, covering weight
 | `dashboard.html` | Packaged interactive dashboard |
 | `dashboard/src/content/dashboard/` | Project-specific React layout and calculations |
 | `powerbi/` | Power Query imports, DAX measures, and report-building guide |
+| `fabric/` | Lakehouse notebook, typed Delta transformations, reconciliation, and Direct Lake plan |
+| `sqlserver/` | Microsoft T-SQL schema, seeded practice records, views, and permissions |
+| `ai/` | Embedding import validation and evidence-linked risk retrieval |
+| `.github/workflows/` | Automated local tests and artifact checks, without cloud deployment |
 
 ## Practice changes
 

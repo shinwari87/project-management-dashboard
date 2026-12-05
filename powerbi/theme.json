@@ -1,0 +1,10 @@
+{
+  "name": "Project Portfolio Practice",
+  "dataColors": ["#2C6697", "#B56637", "#89B9C4", "#536D82", "#719D7C", "#9472A3"],
+  "background": "#FFFFFF",
+  "foreground": "#163047",
+  "tableAccent": "#2C6697",
+  "good": "#36754D",
+  "neutral": "#9A6528",
+  "bad": "#B3433B"
+}

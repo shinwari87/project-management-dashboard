@@ -1,0 +1,44 @@
+name: Validate project artifacts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Test reference analysis
+        run: python3 -m unittest discover -s tests -v
+      - name: Test dashboard calculations
+        run: node --test dashboard/src/content/dashboard/metrics.test.mjs
+      - name: Validate Power BI model definition
+        run: python3 powerbi/validate_model.py
+      - name: Validate Fabric notebook structure and syntax
+        run: python3 fabric/sync_notebook.py --check
+      - name: Check deterministic SQL Server seed data
+        run: python3 sqlserver/generate_seed.py --check
+      - name: Test embedding import contracts
+        run: python3 -m unittest discover -s ai -p 'test_*.py' -v
+
+# These checks need no credentials and make no cloud or model-provider calls.
+# They do not execute Fabric Spark, SQL Server, or Power BI engines.
