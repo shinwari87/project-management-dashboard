@@ -1,0 +1,25 @@
+milestone_id,project_id,name,owner_role,due_date,completed_date,next_action,project_name,status_date,status_as_of,days_late,is_overdue
+MS-001,PRJ-001,Inventory design approved,Process Analyst,2026-07-31,2026-07-30,Approval recorded,Harbor Inventory Upgrade,2026-11-30,Complete,0,0
+MS-002,PRJ-001,Pilot reconciliation accepted,Inventory Lead,2026-11-20,,Resolve count exceptions and repeat pilot reconciliation,Harbor Inventory Upgrade,2026-11-30,Overdue,10,1
+MS-003,PRJ-001,Warehouse cutover complete,Delivery Lead,2027-01-15,,Confirm cutover checklist after pilot acceptance,Harbor Inventory Upgrade,2026-11-30,Open,0,0
+MS-004,PRJ-002,Portal requirements signed off,Product Owner,2026-07-15,2026-07-18,Approval recorded with three days of delay,Cedar Customer Portal,2026-11-30,Complete,3,0
+MS-005,PRJ-002,Identity integration accepted,Integration Lead,2026-11-16,,Complete timeout fixes and rerun acceptance scenarios,Cedar Customer Portal,2026-11-30,Overdue,14,1
+MS-006,PRJ-002,Customer launch authorized,Product Delivery Lead,2027-02-26,,Reforecast launch after integration acceptance,Cedar Customer Portal,2026-11-30,Open,0,0
+MS-007,PRJ-003,Layout and safety review approved,Facilities Analyst,2026-05-29,2026-05-27,Approval recorded,Summit Warehouse Refresh,2026-11-30,Complete,0,0
+MS-008,PRJ-003,Storage zones commissioned,Facilities Project Lead,2026-11-13,2026-11-10,Commissioning evidence archived,Summit Warehouse Refresh,2026-11-30,Complete,0,0
+MS-009,PRJ-003,Final facility handover,Operations Lead,2026-12-18,,Complete snag list and handover walk-through,Summit Warehouse Refresh,2026-11-30,Open,0,0
+MS-010,PRJ-004,Service operating model approved,Service Manager,2026-06-26,2026-06-26,Approval recorded,Maple Service Desk Transition,2026-11-30,Complete,0,0
+MS-011,PRJ-004,Support team transitioned,Service Transition Lead,2026-09-25,2026-09-23,Transition completed,Maple Service Desk Transition,2026-11-30,Complete,0,0
+MS-012,PRJ-004,Hypercare exit approved,Technology Sponsor,2026-11-20,2026-11-18,Closure record retained,Maple Service Desk Transition,2026-11-30,Complete,0,0
+MS-013,PRJ-005,Reporting definitions approved,Finance Analyst,2026-09-18,2026-09-17,Definitions recorded,Riverton Reporting Hub,2026-11-30,Complete,0,0
+MS-014,PRJ-005,First dashboard review complete,Analytics Delivery Lead,2026-11-27,2026-11-25,Review feedback assigned,Riverton Reporting Hub,2026-11-30,Complete,0,0
+MS-015,PRJ-005,Reporting service accepted,Finance Sponsor,2027-03-19,,Resolve review feedback and validate scheduled refresh,Riverton Reporting Hub,2026-11-30,Open,0,0
+MS-016,PRJ-006,Access policy baseline approved,Security Analyst,2026-08-21,2026-08-24,Approval recorded with three days of delay,Juniper Access Controls,2026-11-30,Complete,3,0
+MS-017,PRJ-006,Site controller tests accepted,Security Project Lead,2026-11-23,,Retest failed controllers after replacement delivery,Juniper Access Controls,2026-11-30,Overdue,7,1
+MS-018,PRJ-006,Access service handed over,Facilities Lead,2026-12-21,,Confirm replacement lead time before final handover,Juniper Access Controls,2026-11-30,Open,0,0
+MS-019,PRJ-007,Learning needs review complete,Learning Analyst,2026-10-16,2026-10-15,Needs review recorded,Pinefield Training Rollout,2026-11-30,Complete,0,0
+MS-020,PRJ-007,Pilot workshop evaluated,Learning Delivery Lead,2026-12-04,,Confirm attendance and capture pilot feedback,Pinefield Training Rollout,2026-11-30,Open,0,0
+MS-021,PRJ-007,Regional rollout accepted,People Operations Sponsor,2027-02-12,,Confirm facilitator capacity before regional scheduling,Pinefield Training Rollout,2026-11-30,Open,0,0
+MS-022,PRJ-008,Vendor process discovery complete,Procurement Analyst,2026-12-18,,Start discovery after scheduled project kickoff,Stonebridge Vendor Onboarding,2026-11-30,Open,0,0
+MS-023,PRJ-008,Vendor workflow pilot accepted,Procurement Project Lead,2027-02-26,,Prepare pilot checklist after discovery approval,Stonebridge Vendor Onboarding,2026-11-30,Open,0,0
+MS-024,PRJ-008,Vendor process launched,Procurement Sponsor,2027-04-30,,Confirm rollout scope after pilot acceptance,Stonebridge Vendor Onboarding,2026-11-30,Open,0,0

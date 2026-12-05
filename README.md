@@ -6,6 +6,14 @@ A portfolio review that brings budgets, earned value, milestone delays, and risk
 
 This is an AI-assisted practice project prepared for Nasratullah Shinwari's portfolio. All organizations, projects, costs, milestones, and risks are invented. It does not represent employer records or a system deployed for a client.
 
+![Budget versus forecast and planned versus earned progress across eight fictional projects](docs/overview.svg)
+
+## What the sample shows
+
+The portfolio has a **$1,324,000 approved budget**, **$863,300 spent**, three overdue milestones, and four open high risks. Its CPI of **0.9394** indicates that earned value is below actual spending.
+
+Seven projects have a usable forecast. Their combined estimated cost is **$1,301,679.70**, compared with **$1,199,000** of approved budget for those same projects. The eighth project has not started and has no performance-based forecast. The dashboard makes that missing coverage visible.
+
 ## Explore the dashboard
 
 Download this repository using **Code → Download ZIP**, unzip it, then open **dashboard.html** in your browser. The packaged dashboard contains its data and works without a database server.
@@ -56,6 +64,8 @@ python3 -m unittest discover -s tests -v
 ```
 
 The analysis recreates the CSV reports and `dashboard-snapshot.json` from the source data. See the [data dictionary](data/README.md) for fields, assumptions, and validation rules, and the [dashboard source guide](dashboard/PROJECT.md) for rebuilding the browser view.
+
+Validation completed during preparation: 14 Python tests passed, covering weighted ratios, zero denominators, forecast coverage, date boundaries, source integrity, and reproducible exports. Power BI file schemas and column references were checked; the native Power BI report still needs to be built and validated in Desktop.
 
 | Path | Contents |
 |---|---|

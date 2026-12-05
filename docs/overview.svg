@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">Fictional project portfolio: budget and estimated final cost, planned and actual progress, as of November 30, 2026</title>
+<desc id="chart-desc">Two aligned horizontal bar panels show eight fictional projects in project ID order. Left: budget and estimate at completion (EAC), in USD thousands, with a zero baseline. Right: planned and actual progress, from zero to 100 percent. Stonebridge Vendor Onboarding has no available EAC and zero planned and actual progress. EAC is a modeled forecast, not an approved estimate. Harbor Inventory Upgrade: budget $185,000; EAC $205,970.15; planned 75%; actual 67%. Cedar Customer Portal: budget $320,000; EAC $403,846.15; planned 65%; actual 52%. Summit Warehouse Refresh: budget $240,000; EAC $234,782.61; planned 90%; actual 92%. Maple Service Desk Transition: budget $115,000; EAC $110,800.00; planned 100%; actual 100%. Riverton Reporting Hub: budget $165,000; EAC $149,137.93; planned 50%; actual 58%. Juniper Access Controls: budget $98,000; EAC $114,920.63; planned 80%; actual 63%. Pinefield Training Rollout: budget $76,000; EAC $82,222.22; planned 40%; actual 36%. Stonebridge Vendor Onboarding: budget $125,000; EAC not available; planned 0%; actual 0%. </desc>
+<style>text {font-family:Arial,Helvetica,sans-serif;fill:#163047} .muted{fill:#526779} .axis{font-size:12px;fill:#63778a} .value{font-size:12px;font-weight:600} .project{font-size:14px;font-weight:600} .id{font-size:11px;fill:#64788a;letter-spacing:0.4px}</style>
+<rect x="0" y="0" width="1200.000" height="650" fill="#f6f8fb" rx="0"/>
+<rect x="16" y="16" width="1168.000" height="618" fill="#ffffff" rx="14"/>
+<text x="36.000" y="53" font-size="29" font-weight="700">Project portfolio overview</text>
+<text x="36.000" y="79" font-size="12" font-weight="600" class="muted">SYNTHETIC PRACTICE DATA  ·  AS OF 30 NOV 2026</text>
+<text x="1160.000" y="49" font-size="12" font-weight="700" class="muted" text-anchor="end">8 PROJECTS</text>
+<text x="1160.000" y="72" font-size="13" class="muted" text-anchor="end">7 of 8 cost forecasts available</text>
+<line x1="36.000" y1="94" x2="1164.000" y2="94" stroke="#e1e8ef" stroke-width="1"/>
+<text x="36.000" y="124" font-size="11" font-weight="700" class="muted">PROJECT</text>
+<text x="330.000" y="123" font-size="18" font-weight="700">Budget and forecast</text>
+<text x="810.000" y="123" font-size="18" font-weight="700">Delivery progress</text>
+<text x="330.000" y="144" font-size="12" class="muted">USD thousands</text>
+<text x="810.000" y="144" font-size="12" class="muted">Percent complete</text>
+<rect x="330" y="157" width="21.000" height="9" fill="#89b9c4" rx="2"/>
+<text x="359.000" y="166" font-size="12" class="muted">Budget</text>
+<rect x="440" y="157" width="21.000" height="9" fill="#b56637" rx="2"/>
+<text x="469.000" y="166" font-size="12" class="muted">EAC</text>
+<rect x="810" y="157" width="21.000" height="9" fill="#bac7d5" rx="2"/>
+<text x="839.000" y="166" font-size="12" class="muted">Planned</text>
+<rect x="930" y="157" width="21.000" height="9" fill="#2c6697" rx="2"/>
+<text x="959.000" y="166" font-size="12" class="muted">Actual</text>
+<rect x="28" y="229" width="1144.000" height="44" fill="#f7f9fc" rx="4"/>
+<rect x="28" y="319" width="1144.000" height="44" fill="#f7f9fc" rx="4"/>
+<rect x="28" y="409" width="1144.000" height="44" fill="#f7f9fc" rx="4"/>
+<rect x="28" y="499" width="1144.000" height="44" fill="#f7f9fc" rx="4"/>
+<line x1="330.000" y1="183" x2="330.000" y2="550" stroke="#c8d5df" stroke-width="1"/>
+<text x="330.000" y="570" font-size="12" class="axis" text-anchor="middle">0</text>
+<line x1="412.222" y1="183" x2="412.222" y2="550" stroke="#e3eaf0" stroke-width="1"/>
+<text x="412.222" y="570" font-size="12" class="axis" text-anchor="middle">100</text>
+<line x1="494.444" y1="183" x2="494.444" y2="550" stroke="#e3eaf0" stroke-width="1"/>
+<text x="494.444" y="570" font-size="12" class="axis" text-anchor="middle">200</text>
+<line x1="576.667" y1="183" x2="576.667" y2="550" stroke="#e3eaf0" stroke-width="1"/>
+<text x="576.667" y="570" font-size="12" class="axis" text-anchor="middle">300</text>
+<line x1="658.889" y1="183" x2="658.889" y2="550" stroke="#e3eaf0" stroke-width="1"/>
+<text x="658.889" y="570" font-size="12" class="axis" text-anchor="middle">400</text>
+<line x1="810.000" y1="183" x2="810.000" y2="550" stroke="#c8d5df" stroke-width="1"/>
+<text x="810.000" y="570" font-size="12" class="axis" text-anchor="middle">0%</text>
+<line x1="885.000" y1="183" x2="885.000" y2="550" stroke="#e3eaf0" stroke-width="1"/>
+<text x="885.000" y="570" font-size="12" class="axis" text-anchor="middle">25%</text>
+<line x1="960.000" y1="183" x2="960.000" y2="550" stroke="#e3eaf0" stroke-width="1"/>
+<text x="960.000" y="570" font-size="12" class="axis" text-anchor="middle">50%</text>
+<line x1="1035.000" y1="183" x2="1035.000" y2="550" stroke="#e3eaf0" stroke-width="1"/>
+<text x="1035.000" y="570" font-size="12" class="axis" text-anchor="middle">75%</text>
+<line x1="1110.000" y1="183" x2="1110.000" y2="550" stroke="#e3eaf0" stroke-width="1"/>
+<text x="1110.000" y="570" font-size="12" class="axis" text-anchor="middle">100%</text>
+<text x="36.000" y="199" font-size="14" font-weight="600" class="project">Harbor Inventory Upgrade</text>
+<text x="36.000" y="216" font-size="11" class="id">PRJ-001</text>
+<rect x="330" y="189" width="152.111" height="10" fill="#89b9c4" rx="2"/>
+<text x="489.111" y="199" font-size="12" font-weight="600" class="value">185.0</text>
+<rect x="330" y="205" width="169.353" height="10" fill="#b56637" rx="2"/>
+<text x="506.353" y="215" font-size="12" font-weight="600" class="value">206.0</text>
+<rect x="810" y="189" width="225.000" height="10" fill="#bac7d5" rx="2"/>
+<text x="1042.000" y="199" font-size="12" font-weight="600" class="value">75%</text>
+<rect x="810" y="205" width="201.000" height="10" fill="#2c6697" rx="2"/>
+<text x="1018.000" y="215" font-size="12" font-weight="600" class="value">67%</text>
+<text x="36.000" y="244" font-size="14" font-weight="600" class="project">Cedar Customer Portal</text>
+<text x="36.000" y="261" font-size="11" class="id">PRJ-002</text>
+<rect x="330" y="234" width="263.111" height="10" fill="#89b9c4" rx="2"/>
+<text x="600.111" y="244" font-size="12" font-weight="600" class="value">320.0</text>
+<rect x="330" y="250" width="332.051" height="10" fill="#b56637" rx="2"/>
+<text x="669.051" y="260" font-size="12" font-weight="600" class="value">403.8</text>
+<rect x="810" y="234" width="195.000" height="10" fill="#bac7d5" rx="2"/>
+<text x="1012.000" y="244" font-size="12" font-weight="600" class="value">65%</text>
+<rect x="810" y="250" width="156.000" height="10" fill="#2c6697" rx="2"/>
+<text x="973.000" y="260" font-size="12" font-weight="600" class="value">52%</text>
+<text x="36.000" y="289" font-size="14" font-weight="600" class="project">Summit Warehouse Refresh</text>
+<text x="36.000" y="306" font-size="11" class="id">PRJ-003</text>
+<rect x="330" y="279" width="197.333" height="10" fill="#89b9c4" rx="2"/>
+<text x="534.333" y="289" font-size="12" font-weight="600" class="value">240.0</text>
+<rect x="330" y="295" width="193.043" height="10" fill="#b56637" rx="2"/>
+<text x="530.043" y="305" font-size="12" font-weight="600" class="value">234.8</text>
+<rect x="810" y="279" width="270.000" height="10" fill="#bac7d5" rx="2"/>
+<text x="1087.000" y="289" font-size="12" font-weight="600" class="value">90%</text>
+<rect x="810" y="295" width="276.000" height="10" fill="#2c6697" rx="2"/>
+<text x="1093.000" y="305" font-size="12" font-weight="600" class="value">92%</text>
+<text x="36.000" y="334" font-size="14" font-weight="600" class="project">Maple Service Desk Transition</text>
+<text x="36.000" y="351" font-size="11" class="id">PRJ-004</text>
+<rect x="330" y="324" width="94.556" height="10" fill="#89b9c4" rx="2"/>
+<text x="431.556" y="334" font-size="12" font-weight="600" class="value">115.0</text>
+<rect x="330" y="340" width="91.102" height="10" fill="#b56637" rx="2"/>
+<text x="428.102" y="350" font-size="12" font-weight="600" class="value">110.8</text>
+<rect x="810" y="324" width="300.000" height="10" fill="#bac7d5" rx="2"/>
+<text x="1117.000" y="334" font-size="12" font-weight="600" class="value">100%</text>
+<rect x="810" y="340" width="300.000" height="10" fill="#2c6697" rx="2"/>
+<text x="1117.000" y="350" font-size="12" font-weight="600" class="value">100%</text>
+<text x="36.000" y="379" font-size="14" font-weight="600" class="project">Riverton Reporting Hub</text>
+<text x="36.000" y="396" font-size="11" class="id">PRJ-005</text>
+<rect x="330" y="369" width="135.667" height="10" fill="#89b9c4" rx="2"/>
+<text x="472.667" y="379" font-size="12" font-weight="600" class="value">165.0</text>
+<rect x="330" y="385" width="122.625" height="10" fill="#b56637" rx="2"/>
+<text x="459.625" y="395" font-size="12" font-weight="600" class="value">149.1</text>
+<rect x="810" y="369" width="150.000" height="10" fill="#bac7d5" rx="2"/>
+<text x="967.000" y="379" font-size="12" font-weight="600" class="value">50%</text>
+<rect x="810" y="385" width="174.000" height="10" fill="#2c6697" rx="2"/>
+<text x="991.000" y="395" font-size="12" font-weight="600" class="value">58%</text>
+<text x="36.000" y="424" font-size="14" font-weight="600" class="project">Juniper Access Controls</text>
+<text x="36.000" y="441" font-size="11" class="id">PRJ-006</text>
+<rect x="330" y="414" width="80.578" height="10" fill="#89b9c4" rx="2"/>
+<text x="417.578" y="424" font-size="12" font-weight="600" class="value">98.0</text>
+<rect x="330" y="430" width="94.490" height="10" fill="#b56637" rx="2"/>
+<text x="431.490" y="440" font-size="12" font-weight="600" class="value">114.9</text>
+<rect x="810" y="414" width="240.000" height="10" fill="#bac7d5" rx="2"/>
+<text x="1057.000" y="424" font-size="12" font-weight="600" class="value">80%</text>
+<rect x="810" y="430" width="189.000" height="10" fill="#2c6697" rx="2"/>
+<text x="1006.000" y="440" font-size="12" font-weight="600" class="value">63%</text>
+<text x="36.000" y="469" font-size="14" font-weight="600" class="project">Pinefield Training Rollout</text>
+<text x="36.000" y="486" font-size="11" class="id">PRJ-007</text>
+<rect x="330" y="459" width="62.489" height="10" fill="#89b9c4" rx="2"/>
+<text x="399.489" y="469" font-size="12" font-weight="600" class="value">76.0</text>
+<rect x="330" y="475" width="67.605" height="10" fill="#b56637" rx="2"/>
+<text x="404.605" y="485" font-size="12" font-weight="600" class="value">82.2</text>
+<rect x="810" y="459" width="120.000" height="10" fill="#bac7d5" rx="2"/>
+<text x="937.000" y="469" font-size="12" font-weight="600" class="value">40%</text>
+<rect x="810" y="475" width="108.000" height="10" fill="#2c6697" rx="2"/>
+<text x="925.000" y="485" font-size="12" font-weight="600" class="value">36%</text>
+<text x="36.000" y="514" font-size="14" font-weight="600" class="project">Stonebridge Vendor Onboarding</text>
+<text x="36.000" y="531" font-size="11" class="id">PRJ-008</text>
+<rect x="330" y="504" width="102.778" height="10" fill="#89b9c4" rx="2"/>
+<text x="439.778" y="514" font-size="12" font-weight="600" class="value">125.0</text>
+<line x1="330.000" y1="525" x2="339.000" y2="525" stroke="#6c7c88" stroke-width="1.5"/>
+<text x="347.000" y="529" font-size="12" class="muted">Not available</text>
+<text x="817.000" y="514" font-size="12" font-weight="600" class="value">0%</text>
+<text x="817.000" y="530" font-size="12" font-weight="600" class="value">0%</text>
+<line x1="36.000" y1="589" x2="1164.000" y2="589" stroke="#e1e8ef" stroke-width="1"/>
+<text x="36.000" y="609" font-size="12" class="muted">EAC = estimate at completion. Missing forecasts are shown explicitly; no trend or approved forecast is implied.</text>
+<text x="36.000" y="628" font-size="11" class="muted">Source: reports/project_summary.csv  ·  Project ID order  ·  Amount labels rounded to $100</text>
+</svg>

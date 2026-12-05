@@ -1,0 +1,122 @@
+// Create each measure separately with Modeling > New measure.
+// These are measure definitions, not a runnable DAX query or a native model.
+// Use ProjectSummary as the home table. See README.md for filter behavior.
+
+Projects = COALESCE(COUNTROWS(ProjectSummary), 0)
+
+Budget = SUM(ProjectSummary[budget])
+
+Planned Value = SUM(ProjectSummary[pv])
+
+Earned Value = SUM(ProjectSummary[ev])
+
+Actual Cost = SUM(ProjectSummary[actual_cost])
+
+Cost Variance = [Earned Value] - [Actual Cost]
+
+Schedule Variance = [Earned Value] - [Planned Value]
+
+Cost Performance Index = DIVIDE([Earned Value], [Actual Cost])
+
+Schedule Performance Index = DIVIDE([Earned Value], [Planned Value])
+
+Budget Weighted Progress = DIVIDE([Earned Value], [Budget])
+
+Budget Weighted Planned Progress = DIVIDE([Planned Value], [Budget])
+
+// eac is computed separately for each project by the SQL pipeline.
+// Available EAC is a partial subtotal when any selected project lacks an EAC.
+Available EAC = SUMX(ProjectSummary, ProjectSummary[eac])
+
+Forecastable Projects = COALESCE(COUNT(ProjectSummary[eac]), 0)
+
+Unforecastable Projects = [Projects] - [Forecastable Projects]
+
+Forecasted Budget =
+COALESCE(
+    SUMX(
+        FILTER(ProjectSummary, NOT ISBLANK(ProjectSummary[eac])),
+        ProjectSummary[budget]
+    ),
+    0
+)
+
+Forecast Coverage = DIVIDE([Forecastable Projects], [Projects])
+
+Forecast Budget Coverage = DIVIDE([Forecasted Budget], [Budget])
+
+// Full selected-portfolio EAC is blank when any included project is unforecastable.
+Estimate at Completion =
+IF(
+    [Projects] > 0 && [Unforecastable Projects] = 0,
+    [Available EAC],
+    BLANK()
+)
+
+Forecast Variance =
+IF(
+    NOT ISBLANK([Estimate at Completion]),
+    [Budget] - [Estimate at Completion],
+    BLANK()
+)
+
+Available Forecast Variance =
+IF(
+    [Forecastable Projects] > 0,
+    [Forecasted Budget] - [Available EAC],
+    BLANK()
+)
+
+// Reconciliation measure: independently reproduce the project-level forecast.
+// Completed projects use actual cost; other projects require positive CPI.
+Available EAC Recomputed =
+SUMX(
+    ProjectSummary,
+    VAR ProjectCPI = DIVIDE(ProjectSummary[ev], ProjectSummary[actual_cost])
+    RETURN
+        IF(
+            ProjectSummary[actual_pct] = 100,
+            ProjectSummary[actual_cost],
+            IF(ProjectCPI > 0, DIVIDE(ProjectSummary[budget], ProjectCPI), BLANK())
+        )
+)
+
+Milestones = COALESCE(COUNTROWS(MilestoneDetail), 0)
+
+Completed Milestones =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(MilestoneDetail),
+        KEEPFILTERS(MilestoneDetail[status_as_of] = "Complete")
+    ),
+    0
+)
+
+Overdue Milestones =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(MilestoneDetail),
+        KEEPFILTERS(MilestoneDetail[is_overdue] = 1)
+    ),
+    0
+)
+
+Milestone Completion Rate = DIVIDE([Completed Milestones], [Milestones])
+
+Open Risks =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(RiskDetail),
+        KEEPFILTERS(RiskDetail[is_open] = 1)
+    ),
+    0
+)
+
+Open High Risks =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(RiskDetail),
+        KEEPFILTERS(RiskDetail[is_high_open] = 1)
+    ),
+    0
+)

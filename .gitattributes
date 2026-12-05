@@ -1,0 +1,12 @@
+dashboard/src/** linguist-vendored
+dashboard/docs/** linguist-documentation
+dashboard/scripts/** linguist-vendored
+dashboard/tests/** linguist-vendored
+dashboard/src/content/dashboard/** linguist-vendored=false
+dashboard/src/content/shared/** linguist-vendored
+dashboard.html linguist-generated
+dashboard-snapshot.json linguist-generated
+reports/** linguist-generated
+*.csv text eol=lf
+*.sql text eol=lf
+*.py text eol=lf

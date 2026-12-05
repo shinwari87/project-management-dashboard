@@ -1,0 +1,9 @@
+project_id,name,sponsor_role,manager_role,start_date,target_date,budget,planned_pct,actual_pct,actual_cost
+PRJ-001,Harbor Inventory Upgrade,Operations Sponsor,Delivery Lead,2026-06-01,2027-01-15,185000,75,67,138000
+PRJ-002,Cedar Customer Portal,Customer Services Sponsor,Product Delivery Lead,2026-05-18,2027-02-26,320000,65,52,210000
+PRJ-003,Summit Warehouse Refresh,Facilities Sponsor,Facilities Project Lead,2026-03-16,2026-12-18,240000,90,92,216000
+PRJ-004,Maple Service Desk Transition,Technology Sponsor,Service Transition Lead,2026-04-06,2026-11-20,115000,100,100,110800
+PRJ-005,Riverton Reporting Hub,Finance Sponsor,Analytics Delivery Lead,2026-08-03,2027-03-19,165000,50,58,86500
+PRJ-006,Juniper Access Controls,Security Sponsor,Security Project Lead,2026-07-06,2026-12-21,98000,80,63,72400
+PRJ-007,Pinefield Training Rollout,People Operations Sponsor,Learning Delivery Lead,2026-09-14,2027-02-12,76000,40,36,29600
+PRJ-008,Stonebridge Vendor Onboarding,Procurement Sponsor,Procurement Project Lead,2026-12-01,2027-04-30,125000,0,0,0

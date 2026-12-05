@@ -1,0 +1,17 @@
+risk_id,project_id,description,probability,impact,status,accountable_role,mitigation,opened_date,closed_date
+RSK-001,PRJ-001,Legacy item duplicates may delay pilot acceptance,4,4,Open,Inventory Lead,Resolve duplicate mappings and rerun a counted sample,2026-09-04,
+RSK-002,PRJ-001,Scanner training capacity may limit cutover readiness,2,3,Open,Operations Lead,Reserve two training sessions and name backup trainers,2026-10-12,
+RSK-003,PRJ-002,Identity service timeouts may block acceptance,4,5,Open,Integration Lead,Instrument timeout failures and test retry limits,2026-09-21,
+RSK-004,PRJ-002,Accessibility review capacity may delay launch,3,4,Open,Product Owner,Book an independent review before release readiness,2026-11-02,
+RSK-005,PRJ-003,Final safety inspection slot may move,2,4,Open,Facilities Project Lead,Hold a backup inspection slot and close the snag list,2026-10-19,
+RSK-006,PRJ-003,Storage equipment delivery could miss commissioning,4,4,Closed,Facilities Analyst,Delivery received and acceptance checks completed,2026-07-06,2026-11-03
+RSK-007,PRJ-004,Knowledge transfer gaps could extend hypercare,3,4,Closed,Service Transition Lead,Completed shadow shifts and signed off service runbooks,2026-08-17,2026-11-16
+RSK-008,PRJ-004,Support queue routing could fail after transition,2,5,Closed,Service Manager,Validated routing rules and monitored exit criteria,2026-09-07,2026-11-18
+RSK-009,PRJ-005,Source field changes may break scheduled refresh,3,3,Open,Analytics Delivery Lead,Add schema checks and agree a source change notice,2026-10-05,
+RSK-010,PRJ-005,Metric definition disagreement could delay review,3,4,Closed,Finance Analyst,Recorded approved definitions and assigned metric owners,2026-08-24,2026-09-17
+RSK-011,PRJ-006,Replacement controllers may arrive after handover tests,4,4,Open,Security Project Lead,Confirm delivery dates and stage temporary test units,2026-11-09,
+RSK-012,PRJ-006,Access policy exceptions may require extra rework,3,5,Open,Security Analyst,Review exceptions weekly and obtain decisions before retest,2026-10-26,
+RSK-013,PRJ-007,Facilitator availability may reduce rollout coverage,3,4,Open,Learning Delivery Lead,Secure backup facilitators and prioritize high-volume sessions,2026-11-02,
+RSK-014,PRJ-007,Pilot attendance may be below the evaluation minimum,2,3,Open,Learning Analyst,Confirm participant lists and reserve one extra workshop,2026-11-16,
+RSK-015,PRJ-008,Vendor record quality may increase discovery effort,3,3,Open,Procurement Analyst,Prepare a record sample and agree required data fields,2026-11-23,
+RSK-016,PRJ-008,Approver availability may delay workflow decisions,2,4,Open,Procurement Project Lead,Reserve decision sessions before the project kickoff,2026-11-23,
